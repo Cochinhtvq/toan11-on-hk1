@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mở hộp quà may mắn – Toán 11</title>
+<meta name="claude:search" content="Trò chơi ôn thi Toán 11 dạng mở hộp quà may mắn: mỗi hộp quà chứa một câu hỏi của đề minh họa kiểm tra cuối học kỳ I. Học sinh có 90 phút để mở hết 22 hộp, làm bài theo đúng ba phần của đề thi tốt nghiệp THPT, nộp bài rồi xem điểm thang 10 và lời giải chi tiết từng câu. Giao diện đỏ thẫm và vàng như một sạp quà Tết.">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Be+Vietnam+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#9e1b25,#3a0a10);--bg2:light-dark(#7f121c,#2a070b);--gold:#f5c542;--gold2:#ffdf80;--card:light-dark(#fffaf0,#1f1416);--ink:light-dark(#2a1a12,#f6ece4);--mute:light-dark(#6d5a4e,#c9b7ab);--line:light-dark(#ead9bf,#4a3236);--ok:light-dark(#18794e,#4cc38a);--bad:light-dark(#c62828,#ff7a7a);--acc:#0f6b4f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:#fff;font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2","Be Vietnam Pro",sans-serif;line-height:1.1;margin:0}
+button{font:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+.hide{display:none!important}
+.katex{font-size:1.05em}
+.tag{display:inline-block;font-size:12px;font-weight:700;background:#f5c542;color:#3a1400;border-radius:8px;padding:1px 8px;margin-right:6px;vertical-align:middle}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:20;background:var(--bg2);border-bottom:3px solid var(--gold)}
+header .wrap{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding-block:10px}
+header h1{font-size:22px;color:var(--gold2);flex:1 1 220px}
+#timer{font:800 26px/1 "Baloo 2",sans-serif;background:#000a;color:var(--gold2);padding:8px 14px;border-radius:10px;min-width:118px;text-align:center}
+#timer.warn{color:#fff;background:#d32f2f;animation:pulse 1s infinite}
+@keyframes pulse{50%{transform:scale(1.06)}}
+#prog{font-weight:700}
+.btn{border:0;border-radius:12px;padding:11px 20px;min-height:44px;font-weight:700;background:var(--gold);color:#3a1400}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.ghost{background:transparent;color:inherit;border:2px solid currentColor}
+.btn.green{background:var(--acc);color:#fff}
+</style>
+<header id="hdr" class="hide"><div class="wrap">
+  <h1>Hộp quà may mắn · Toán 11</h1>
+  <span id="prog">0/22 hộp</span>
+  <span id="timer">90:00</span>
+  <button class="btn" id="submitBtn" disabled>Nộp bài</button>
+</div></header>
+
+<style>
+#intro{min-height:100vh;display:grid;place-items:center;padding:30px 0;background:radial-gradient(circle at 70% 30%,#c62a35 0,transparent 55%),var(--bg)}
+#intro .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:34px;align-items:center}
+#intro h2{font-size:clamp(36px,6vw,58px);color:var(--gold2)}
+#intro p{max-width:60ch}
+.rules{background:#0003;border:1px solid #fff3;border-radius:16px;padding:16px 18px;margin:18px 0}
+.rules table{width:100%;border-collapse:collapse;font-size:15px}
+.rules td{padding:6px 4px;border-top:1px solid #fff2;vertical-align:top}
+.rules td:last-child{color:var(--gold2);font-weight:700;text-align:right;white-space:nowrap}
+.hero svg{width:100%;max-width:440px;display:block;margin:auto;filter:drop-shadow(0 20px 30px #0006)}
+.hero .lid{animation:bob 2.4s ease-in-out infinite;transform-origin:200px 150px}
+@keyframes bob{50%{transform:translateY(-14px) rotate(-3deg)}}
+@media(max-width:760px){#intro .wrap{grid-template-columns:1fr}.hero{order:-1}.hero svg{max-width:260px}}
+</style>
+<section id="intro"><div class="wrap">
+  <div>
+    <h2>Mở hộp quà may mắn</h2>
+    <p style="font-size:18px;margin:10px 0 0">22 hộp quà, mỗi hộp là một câu trong Đề minh họa số 1 cuối học kỳ I Toán 11 (THPT Trần Văn Quan, năm học 2026–2027). Bốn câu tự luận đã được chuyển thành câu Đúng/Sai và câu trả lời ngắn (gắn nhãn “Chuyển từ tự luận”). Em có <b>90 phút</b> để mở và trả lời hết. Đáp án và lời giải chi tiết chỉ hiện ra sau khi nộp bài.</p>
+    <div class="rules">
+      <b style="color:var(--gold2)">Thang điểm như thi tốt nghiệp THPT (tổng 10 điểm)</b>
+      <table>
+        <tr><td>Phần I · 12 câu nhiều lựa chọn</td><td>0,25 đ/câu → 3 đ</td></tr>
+        <tr><td>Phần II · 4 câu Đúng/Sai, mỗi câu 4 ý: đúng 1 ý 0,1 · 2 ý 0,25 · 3 ý 0,5 · 4 ý 1 điểm</td><td>4 đ</td></tr>
+        <tr><td>Phần III · 6 câu trả lời ngắn</td><td>0,5 đ/câu → 3 đ</td></tr>
+      </table>
+    </div>
+    <p style="font-size:14px;opacity:.85;margin:0 0 16px">Nút “Nộp bài” chỉ mở khi em đã trả lời tất cả các câu (Phần II phải chọn đủ 4 ý). Hết giờ, bài sẽ tự nộp.</p>
+    <button class="btn" id="startBtn" style="font-size:19px;padding:14px 30px">Bắt đầu làm bài</button>
+  </div>
+  <div class="hero">
+    <svg viewBox="0 0 400 380" aria-hidden="true">
+      <rect x="70" y="170" width="260" height="190" rx="10" fill="#e83b47"/>
+      <rect x="70" y="170" width="260" height="190" rx="10" fill="url(#sh)"/>
+      <rect x="182" y="170" width="36" height="190" fill="#f5c542"/>
+      <g class="lid"><rect x="55" y="128" width="290" height="52" rx="10" fill="#ff5260"/><rect x="182" y="128" width="36" height="52" fill="#ffd55e"/>
+      <path d="M200 128c-30-55-95-60-90-25 4 28 60 28 90 25z" fill="#f5c542"/><path d="M200 128c30-55 95-60 90-25-4 28-60 28-90 25z" fill="#f5c542"/><circle cx="200" cy="126" r="14" fill="#e0a920"/></g>
+      <text x="200" y="290" text-anchor="middle" font-family="Baloo 2" font-size="64" font-weight="800" fill="#fff">?</text>
+      <defs><linearGradient id="sh" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".18"/></linearGradient></defs>
+    </svg>
+  </div>
+</div></section>
+
+<style>
+#board{padding:22px 0 60px}
+#board h2{font-size:24px;color:var(--gold2);margin:22px 0 4px}
+#board .sub{opacity:.85;font-size:14px;margin:0 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:14px}
+.box{position:relative;background:none;border:0;padding:0;color:#fff;transition:transform .2s}
+.box:hover{transform:translateY(-4px) rotate(-1.5deg)}
+.box svg{width:100%;display:block}
+.box .num{position:absolute;left:0;right:0;top:58%;font:800 22px "Baloo 2",sans-serif;text-shadow:0 2px 3px #0007}
+.box.done .lidg{transform:translate(8px,-14px) rotate(14deg);transform-origin:80px 40px}
+.box .tick{display:none}
+.box.done .tick{display:block}
+.box.part{font-size:13px}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;opacity:.9;margin-top:6px}
+</style>
+<main id="board" class="hide"><div class="wrap" id="boardIn"></div></main>
+
+<style>
+#modal{position:fixed;inset:0;z-index:50;background:#0009;display:grid;place-items:center;padding:14px}
+.sheet{background:var(--card);color:var(--ink);width:min(820px,100%);max-height:94vh;overflow:auto;border-radius:20px;border-top:10px solid var(--gold);animation:pop .35s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{transform:scale(.6) translateY(40px);opacity:0}}
+.sheet .top{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:14px 20px;border-bottom:1px solid var(--line)}
+.sheet .top b{font:800 20px "Baloo 2",sans-serif;color:#b3202c}
+.luck{font-size:14px;color:var(--acc);font-weight:600;padding:8px 20px 0}
+.qbody{padding:12px 20px 6px}
+.qbody img{display:block;max-width:min(100%,420px);margin:12px auto;background:#fff;border-radius:8px;padding:6px}
+.qbody table.data{border-collapse:collapse;margin:10px 0;font-size:14px}
+.qbody table.data td{border:1px solid var(--line);padding:4px 8px;text-align:center}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:8px 20px 14px}
+.opt{display:flex;gap:10px;align-items:center;text-align:left;border:2px solid var(--line);background:transparent;color:inherit;border-radius:12px;padding:10px 12px;min-height:48px}
+.opt .L{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:var(--line)}
+.opt.sel{border-color:#b3202c;background:light-dark(#fde8e8,#3b1a1d)}
+.opt.sel .L{background:#b3202c;color:#fff}
+.tf{padding:6px 20px 14px}
+.tf .row{display:flex;gap:10px;align-items:center;justify-content:space-between;border-bottom:1px dashed var(--line);padding:8px 0;flex-wrap:wrap}
+.tf .row>div{flex:1 1 300px}
+.tf .tg{display:flex;gap:6px}
+.tg button{border:2px solid var(--line);background:transparent;color:inherit;border-radius:10px;min-width:64px;min-height:44px;font-weight:700}
+.tg button.on.t{background:var(--ok);border-color:var(--ok);color:#fff}
+.tg button.on.f{background:var(--bad);border-color:var(--bad);color:#fff}
+.short{padding:8px 20px 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.short input{font-size:20px;padding:10px 12px;border-radius:12px;border:2px solid var(--line);background:transparent;color:inherit;width:200px}
+.foot{display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap;padding:12px 20px 18px;border-top:1px solid var(--line)}
+@media(max-width:560px){.opts{grid-template-columns:1fr}}
+</style>
+<div id="modal" class="hide" role="dialog" aria-modal="true"><div class="sheet" id="sheet"></div></div>
+
+<style>
+#result{padding:26px 0 70px}
+.scorecard{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:24px;align-items:center;background:#0003;border:2px solid var(--gold);border-radius:20px;padding:22px}
+.big{font:800 clamp(64px,12vw,120px)/1 "Baloo 2",sans-serif;color:var(--gold2)}
+.bars .r{margin:10px 0}
+.bars .t{display:flex;justify-content:space-between;font-weight:600}
+.bars .b{height:14px;background:#fff2;border-radius:8px;overflow:hidden}
+.bars .b i{display:block;height:100%;background:var(--gold)}
+.sol{background:var(--card);color:var(--ink);border-radius:16px;margin:16px 0;overflow:hidden;border-left:8px solid var(--ok)}
+.sol.wrong{border-left-color:var(--bad)}
+.sol.part{border-left-color:var(--gold)}
+.sol .hd{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:12px 18px;border-bottom:1px solid var(--line)}
+.sol .hd b{font:800 19px "Baloo 2",sans-serif}
+.pill{border-radius:20px;padding:2px 12px;font-weight:700;font-size:14px;color:#fff;background:var(--ok)}
+.pill.no{background:var(--bad)}.pill.mid{background:#c98a00}
+.sol .in{padding:10px 18px 16px}
+.ans{background:light-dark(#f6efe2,#2b1d1f);border-radius:12px;padding:10px 14px;margin:10px 0;font-size:15px}
+.ans .k{color:var(--ok);font-weight:700}.ans .x{color:var(--bad);font-weight:700}
+.steps{margin:8px 0 0;padding-left:1.2em}.steps li{margin:6px 0}
+.tip{border-left:4px solid var(--gold);padding:6px 12px;margin-top:10px;background:light-dark(#fff6d8,#33290f);border-radius:0 10px 10px 0;font-size:15px}
+.sol img{display:block;max-width:min(100%,360px);margin:10px auto;background:#fff;border-radius:8px;padding:6px}
+.tfres{width:100%;border-collapse:collapse;font-size:15px;margin:8px 0}
+.tfres td,.tfres th{border-bottom:1px solid var(--line);padding:6px 4px;text-align:left;vertical-align:top}
+@media(max-width:700px){.scorecard{grid-template-columns:1fr}}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:60}
+</style>
+<section id="result" class="hide"><div class="wrap" id="resIn"></div></section>
+<canvas id="confetti"></canvas>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>
+{
+const R=String.raw;
+const img=k=>"";
+
+/* ===== DỮ LIỆU ĐỀ ===== */
+const P1=[
+{q:R`Cho cấp số nhân \((u_n)\) có \(u_1=2\) và công bội \(q=3\). Số hạng \(u_4\) bằng`,o:[R`\(18\)`,R`\(54\)`,R`\(162\)`,R`\(24\)`],a:1,
+s:[R`Công thức số hạng tổng quát của cấp số nhân: \(u_n=u_1\cdot q^{n-1}\).`,R`\(u_4=u_1\cdot q^3=2\cdot3^3=2\cdot27=54\).`],t:R`Số mũ là \(n-1\), không phải \(n\): dùng \(q^4\) sẽ ra \(162\) (sai).`},
+{q:R`Cho mẫu số liệu ghép nhóm về chiều cao (đơn vị: cm) của một nhóm học sinh với các nhóm \([150;160)\), \([160;170)\), \([170;180)\). Giá trị đại diện của nhóm \([160;170)\) là`,o:[R`\(165\)`,R`\(160\)`,R`\(10\)`,R`\(330\)`],a:0,
+s:[R`Giá trị đại diện của nhóm \([a;b)\) là trung điểm \(\dfrac{a+b}{2}\).`,R`\(\dfrac{160+170}{2}=165\).`],t:R`\(330\) là quên chia 2; \(10\) là độ dài nhóm.`},
+{q:R`Trong không gian, khẳng định nào sau đây <b>đúng</b>?`,o:[R`Ba điểm không thẳng hàng xác định duy nhất một mặt phẳng.`,R`Ba điểm phân biệt bất kì xác định duy nhất một mặt phẳng.`,R`Một đường thẳng và một điểm bất kì xác định một mặt phẳng.`,R`Hai đường thẳng bất kì xác định một mặt phẳng.`],a:0,
+s:[R`Qua ba điểm <b>không thẳng hàng</b> có một và chỉ một mặt phẳng.`,R`Nếu ba điểm thẳng hàng thì có vô số mặt phẳng chứa chúng → loại “ba điểm bất kì”.`,R`Điểm nằm trên đường thẳng, hoặc hai đường thẳng chéo nhau, đều không xác định được một mặt phẳng duy nhất → loại hai phương án còn lại.`],t:R`Các cách xác định mặt phẳng: 3 điểm không thẳng hàng; 1 đường thẳng và 1 điểm <b>không nằm trên</b> nó; 2 đường thẳng <b>cắt nhau</b> hoặc <b>song song</b>.`},
+{q:R`Cho ba đường thẳng phân biệt \(a,b,c\) trong không gian. Nếu \(a\parallel b\) và \(b\parallel c\) thì`,o:[R`\(a\) cắt \(c\).`,R`\(a\) và \(c\) chéo nhau.`,R`\(a\parallel c\).`,R`\(a\perp c\).`],a:2,
+s:[R`Tính chất bắc cầu: hai đường thẳng phân biệt cùng song song với đường thẳng thứ ba thì song song với nhau.`,R`Vậy \(a\parallel c\).`],t:R`Tính chất này đúng cả trong không gian, không chỉ trong mặt phẳng.`},
+{q:R`Cho đường thẳng \(a\) song song với mặt phẳng \((P)\). Khẳng định nào sau đây đúng?`,o:[R`\(a\) nằm trong \((P)\).`,R`\(a\) cắt \((P)\) tại một điểm.`,R`\(a\) có đúng hai điểm chung với \((P)\).`,R`\(a\) và \((P)\) không có điểm chung.`],a:3,
+s:[R`Theo định nghĩa: \(a\parallel(P)\) khi và chỉ khi \(a\) và \((P)\) không có điểm chung.`],t:R`Ba vị trí của đường thẳng và mặt phẳng: không có điểm chung (song song), có 1 điểm chung (cắt nhau), có vô số điểm chung (nằm trong). Không bao giờ có “đúng hai điểm chung”.`},
+{q:R`\(\lim\dfrac{2\cdot3^n+5}{3^n-1}\) bằng`,o:[R`\(5\)`,R`\(2\)`,R`\(-5\)`,R`\(+\infty\)`],a:1,
+s:[R`Chia cả tử và mẫu cho \(3^n\): \(\lim\dfrac{2+5\cdot\left(\frac13\right)^n}{1-\left(\frac13\right)^n}\).`,R`Vì \(\left|\tfrac13\right|<1\) nên \(\left(\tfrac13\right)^n\to0\).`,R`Giới hạn bằng \(\dfrac{2+0}{1-0}=2\).`],t:R`Với dãy chứa lũy thừa \(a^n\), chia cả tử và mẫu cho lũy thừa có cơ số lớn nhất.`},
+{q:R`\(\lim\limits_{x\to2}\dfrac{x^2+3x-1}{x+1}\) bằng`,o:[R`\(3\)`,R`\(9\)`,R`\(1\)`,R`\(\dfrac32\)`],a:0,
+s:[R`Hàm phân thức xác định và liên tục tại \(x=2\) (mẫu \(2+1=3\ne0\)) nên thay trực tiếp \(x=2\).`,R`\(\dfrac{4+6-1}{2+1}=\dfrac93=3\).`],t:R`Khi thay vào mà mẫu khác 0 thì kết quả chính là giá trị tại điểm đó — không cần biến đổi.`},
+{q:R`Cho cấp số nhân \((u_n)\) có \(u_1=3\) và công bội \(q=2\). Tổng \(5\) số hạng đầu tiên của cấp số nhân đó bằng`,o:[R`\(45\)`,R`\(48\)`,R`\(93\)`,R`\(96\)`],a:2,
+s:[R`Công thức: \(S_n=u_1\cdot\dfrac{1-q^n}{1-q}=u_1\cdot\dfrac{q^n-1}{q-1}\).`,R`\(S_5=3\cdot\dfrac{2^5-1}{2-1}=3\cdot31=93\).`,R`Kiểm tra: \(3+6+12+24+48=93\).`],t:R`\(48\) là \(u_5\) chứ không phải tổng.`},
+{q:R`Quãng đường đi từ nhà đến trường (đơn vị: km) của \(20\) học sinh được thống kê trong bảng sau:<table class="data"><tr><td>Quãng đường (km)</td><td>[0;5)</td><td>[5;10)</td><td>[10;15)</td><td>[15;20)</td><td>[20;25)</td></tr><tr><td>Số học sinh</td><td>3</td><td>6</td><td>6</td><td>4</td><td>1</td></tr></table>Số trung bình cộng của mẫu số liệu ghép nhóm trên là:`,o:[R`\(12{,}5\)`,R`\(10{,}5\)`,R`\(11\)`,R`\(12\)`],a:2,
+s:[R`Giá trị đại diện các nhóm: \(2{,}5;\ 7{,}5;\ 12{,}5;\ 17{,}5;\ 22{,}5\).`,R`\(\bar x=\dfrac{3\cdot2{,}5+6\cdot7{,}5+6\cdot12{,}5+4\cdot17{,}5+1\cdot22{,}5}{20}=\dfrac{7{,}5+45+75+70+22{,}5}{20}=\dfrac{220}{20}=11\).`],t:R`Nhân <b>giá trị đại diện</b> (trung điểm) với tần số, không nhân đầu mút nhóm.`},
+{q:R`Hàm số nào sau đây liên tục trên \(\mathbb R\)?`,o:[R`\(y=\dfrac{1}{x-2}\)`,R`\(y=\sqrt{x-1}\)`,R`\(y=\dfrac{x^2-1}{x-1}\)`,R`\(y=x^3-3x+1\)`],a:3,
+s:[R`Hàm đa thức \(y=x^3-3x+1\) xác định và liên tục trên \(\mathbb R\).`,R`\(y=\dfrac1{x-2}\) không xác định tại \(x=2\); \(y=\sqrt{x-1}\) không xác định khi \(x<1\); \(y=\dfrac{x^2-1}{x-1}\) không xác định tại \(x=1\).`],t:R`Muốn liên tục trên \(\mathbb R\) thì trước hết phải <b>xác định</b> trên toàn \(\mathbb R\).`},
+{q:R`Tổng \(S=1-\dfrac12+\dfrac14-\dfrac18+\cdots+\left(-\dfrac12\right)^{n-1}+\cdots\) bằng`,o:[R`\(\dfrac23\)`,R`\(2\)`,R`\(\dfrac12\)`,R`\(\dfrac32\)`],a:0,
+s:[R`Đây là cấp số nhân lùi vô hạn với \(u_1=1\), \(q=-\tfrac12\) (\(|q|<1\)).`,R`\(S=\dfrac{u_1}{1-q}=\dfrac{1}{1+\frac12}=\dfrac23\).`],t:R`Cẩn thận dấu: \(1-q=1-\left(-\tfrac12\right)=\tfrac32\). Dùng nhầm \(q=\tfrac12\) sẽ ra \(2\).`},
+{q:R`Cho hình hộp \(ABCD.A'B'C'D'\). Mặt phẳng \((AB'D')\) song song với mặt phẳng nào sau đây?`,o:[R`\((BCA')\)`,R`\((BDA')\)`,R`\((BDC')\)`,R`\((A'C'C)\)`],a:2,
+s:[R`\(ABC'D'\) là hình bình hành (vì \(AB\parallel C'D'\), \(AB=C'D'\)) nên \(AD'\parallel BC'\).`,R`\(BDD'B'\) là hình bình hành nên \(B'D'\parallel BD\).`,R`Mặt phẳng \((AB'D')\) chứa hai đường thẳng cắt nhau \(AD'\) và \(B'D'\), lần lượt song song với \(BC'\) và \(BD\) nằm trong \((BDC')\).`,R`Vậy \((AB'D')\parallel(BDC')\).`],t:R`Hai mặt phẳng song song khi mặt này chứa <b>hai đường thẳng cắt nhau</b> cùng song song với mặt kia. Kết quả quen thuộc: \((AB'D')\parallel(C'BD)\).`}
+];
+const P2=[
+{q:R`Khảo sát thời gian tự học ở nhà mỗi ngày (đơn vị: phút) của \(40\) học sinh lớp 11A, người ta thu được mẫu số liệu ghép nhóm sau:<table class="data"><tr><td>Thời gian (phút)</td><td>[0;30)</td><td>[30;60)</td><td>[60;90)</td><td>[90;120)</td><td>[120;150)</td></tr><tr><td>Số học sinh</td><td>4</td><td>10</td><td>12</td><td>9</td><td>5</td></tr></table>`,
+it:[R`Giá trị đại diện của nhóm \([60;90)\) là \(75\).`,R`Số trung bình cộng của mẫu số liệu trên là \(75{,}75\).`,R`Giáo viên chủ nhiệm đặt mục tiêu “ít nhất một nửa số học sinh của lớp tự học trên \(80\) phút mỗi ngày”. Dựa vào trung vị của mẫu số liệu trên, có thể kết luận mục tiêu này đã đạt được.`,R`Nhà trường tổ chức buổi hướng dẫn cách tự học cho nhóm \(25\%\) học sinh có thời gian tự học ít nhất. Khi đó, những học sinh được hướng dẫn có thời gian tự học dưới \(48\) phút mỗi ngày (xét theo tứ phân vị thứ nhất của mẫu số liệu).`],a:[1,1,0,1],
+s:[R`<b>a) Đúng.</b> \(\dfrac{60+90}{2}=75\).`,
+R`<b>b) Đúng.</b> Giá trị đại diện: 15; 45; 75; 105; 135. \(\bar x=\dfrac{4\cdot15+10\cdot45+12\cdot75+9\cdot105+5\cdot135}{40}=\dfrac{60+450+900+945+675}{40}=\dfrac{3030}{40}=75{,}75\).`,
+R`<b>c) Sai.</b> Tần số tích lũy: 4; 14; 26; 35; 40. \(\dfrac n2=20\) rơi vào nhóm \([60;90)\) (vì \(14<20\le26\)).<br>\(M_e=60+\dfrac{20-14}{12}\cdot30=75<80\). Như vậy một nửa số học sinh tự học dưới 75 phút → mục tiêu <b>chưa</b> đạt.`,
+R`<b>d) Đúng.</b> \(\dfrac n4=10\) rơi vào nhóm \([30;60)\) (vì \(4<10\le14\)).<br>\(Q_1=30+\dfrac{10-4}{10}\cdot30=48\). Vậy 25% học sinh tự học ít nhất có thời gian dưới 48 phút.`],
+t:R`Công thức chung cho trung vị và tứ phân vị: \(a+\dfrac{k-c}{m}\cdot h\), trong đó \(a\) là đầu mút trái của nhóm chứa nó, \(k\) là vị trí (\(\tfrac n2\) hoặc \(\tfrac n4\)), \(c\) là tần số tích lũy của các nhóm đứng trước, \(m\) là tần số của nhóm, \(h\) là độ dài nhóm.`},
+{q:R`Một mô hình mái lều có dạng hình chóp \(S.ABCD\) (các cạnh là các thanh thép), đáy \(ABCD\) là hình bình hành tâm \(O\). Gọi \(M\), \(N\) lần lượt là trung điểm của \(SA\) và \(SD\). Người ta lắp thêm các thanh thép \(OM\), \(ON\).`,
+it:[R`Giao tuyến của hai mặt phẳng \((SAC)\) và \((SBD)\) là đường thẳng \(SO\).`,R`Giao tuyến của hai mặt phẳng \((SAD)\) và \((SBC)\) là đường thẳng đi qua \(S\) và song song với \(AB\).`,R`Thanh thép \(OM\) song song với mặt mái \((SCD)\).`,R`Mặt phẳng \((OMN)\) song song với mặt mái \((SAB)\).`],a:[1,0,1,0],
+s:[R`<b>a) Đúng.</b> \(S\) chung của hai mặt phẳng; \(O=AC\cap BD\) cũng thuộc cả hai mặt phẳng. Vậy giao tuyến là \(SO\).`,
+R`<b>b) Sai.</b> Hai mặt phẳng có điểm chung \(S\) và chứa hai đường thẳng song song \(AD\parallel BC\), nên giao tuyến đi qua \(S\) và song song với \(AD\) (và \(BC\)), không phải \(AB\).`,
+R`<b>c) Đúng.</b> \(O\) là trung điểm \(AC\), \(M\) là trung điểm \(SA\) → \(OM\) là đường trung bình của tam giác \(SAC\) nên \(OM\parallel SC\). Mà \(SC\subset(SCD)\), \(OM\not\subset(SCD)\) → \(OM\parallel(SCD)\).`,
+R`<b>d) Sai.</b> Tương tự \(ON\parallel SB\), nên \((OMN)\parallel(SBC)\). Còn \((OMN)\) chứa \(MN\parallel AD\), mà \(AD\) cắt \((SAB)\) tại \(A\), nên \((OMN)\) không song song với \((SAB)\).`],
+t:R`Thấy hai mặt phẳng chứa hai đường thẳng song song → giao tuyến song song với hai đường thẳng đó. Thấy trung điểm → nghĩ ngay tới đường trung bình.`},
+{q:R`<span class="tag">Chuyển từ tự luận</span> Cho hàm số \(f(x)=\begin{cases}\dfrac{x^2-x-2}{x-2} & \text{khi } x\ne2\\ 3 & \text{khi } x=2\end{cases}\). Xét tính liên tục của hàm số tại điểm \(x=2\).`,
+it:[R`\(f(2)=3\).`,R`Với \(x\ne2\), ta có \(f(x)=x+1\).`,R`\(\lim\limits_{x\to2}f(x)=4\).`,R`Hàm số \(f(x)\) không liên tục tại \(x=2\).`],a:[1,1,0,0],
+s:[R`<b>a) Đúng.</b> Theo định nghĩa hàm số, tại \(x=2\) thì \(f(2)=3\).`,
+R`<b>b) Đúng.</b> \(x^2-x-2=(x-2)(x+1)\), nên với \(x\ne2\): \(f(x)=\dfrac{(x-2)(x+1)}{x-2}=x+1\).`,
+R`<b>c) Sai.</b> \(\lim\limits_{x\to2}f(x)=\lim\limits_{x\to2}(x+1)=3\), không phải 4.`,
+R`<b>d) Sai.</b> Vì \(\lim\limits_{x\to2}f(x)=f(2)=3\) nên hàm số <b>liên tục</b> tại \(x=2\).`],
+t:R`Ba bước xét liên tục tại \(x_0\): (1) tính \(f(x_0)\); (2) tính \(\lim\limits_{x\to x_0}f(x)\); (3) so sánh — bằng nhau thì liên tục.`},
+{q:R`<span class="tag">Chuyển từ tự luận</span> Một mô hình mái lều có dạng hình chóp \(S.ABCD\) (các cạnh là các thanh thép), đáy \(ABCD\) là hình thang với \(AB\parallel CD\). Gọi \(M\), \(N\) lần lượt là trung điểm của \(SA\) và \(SB\). Người ta lắp thêm thanh thép \(MN\) để gia cố.`,
+it:[R`\(S\) là một điểm chung của hai mặt phẳng \((SAB)\) và \((SCD)\).`,R`Giao tuyến của hai mặt phẳng \((SAB)\) và \((SCD)\) là đường thẳng đi qua \(S\) và song song với \(AD\).`,R`\(MN\parallel CD\).`,R`Thanh thép \(MN\) song song với mặt mái \((SCD)\).`],a:[1,0,1,1],
+s:[R`<b>a) Đúng.</b> \(S\) thuộc cả \((SAB)\) và \((SCD)\).`,
+R`<b>b) Sai.</b> \((SAB)\supset AB\), \((SCD)\supset CD\) và \(AB\parallel CD\), nên giao tuyến là đường thẳng đi qua \(S\) và song song với \(AB\) (và \(CD\)). \(AD\) là cạnh bên của hình thang, không song song với \(AB\).`,
+R`<b>c) Đúng.</b> \(MN\) là đường trung bình của tam giác \(SAB\) nên \(MN\parallel AB\); mà \(AB\parallel CD\) → \(MN\parallel CD\).`,
+R`<b>d) Đúng.</b> \(MN\parallel CD\), \(CD\subset(SCD)\) và \(MN\not\subset(SCD)\) → \(MN\parallel(SCD)\).`],
+t:R`Chứng minh đường thẳng \(d\parallel(P)\): tìm một đường thẳng \(d'\) nằm trong \((P)\) sao cho \(d\parallel d'\), và \(d\) không nằm trong \((P)\).`}
+];
+const P3=[
+{q:R`Cho hình hộp \(ABCD.A'B'C'D'\). Có bao nhiêu cặp mặt phẳng song song với nhau trong số sáu mặt của hình hộp đó?`,a:3,
+s:[R`Hình hộp có 6 mặt, chia thành 3 cặp mặt đối diện: \((ABCD)\parallel(A'B'C'D')\), \((ABB'A')\parallel(DCC'D')\), \((ADD'A')\parallel(BCC'B')\).`,R`Hai mặt kề nhau luôn cắt nhau theo một cạnh. Vậy có <b>3</b> cặp.`],t:R`Hai mặt có chung một cạnh thì cắt nhau, không song song.`},
+{q:R`Tính \(\lim\limits_{x\to3}\dfrac{\sqrt{x+1}-2}{x-3}\).`,a:0.25,
+s:[R`Thay \(x=3\) được dạng \(\dfrac00\) → nhân liên hợp \(\sqrt{x+1}+2\).`,R`\(\dfrac{\sqrt{x+1}-2}{x-3}=\dfrac{(x+1)-4}{(x-3)(\sqrt{x+1}+2)}=\dfrac{1}{\sqrt{x+1}+2}\).`,R`\(\lim\limits_{x\to3}\dfrac{1}{\sqrt{x+1}+2}=\dfrac{1}{2+2}=\dfrac14=\mathbf{0{,}25}\).`],t:R`Gặp căn ở dạng \(\tfrac00\) → nhân lượng liên hợp để triệt tiêu nhân tử gây ra số 0.`},
+{q:R`Trong phòng thí nghiệm, một mẫu có \(500\) vi khuẩn. Cứ sau mỗi giờ, số vi khuẩn trong mẫu tăng gấp đôi so với số vi khuẩn ở giờ trước đó. Hỏi sau \(6\) giờ, mẫu có bao nhiêu vi khuẩn?`,a:32000,
+s:[R`Số vi khuẩn sau mỗi giờ lập thành cấp số nhân với công bội \(q=2\), ban đầu \(500\).`,R`Sau \(n\) giờ: \(500\cdot2^n\).`,R`Sau 6 giờ: \(500\cdot2^6=500\cdot64=\mathbf{32000}\).`],t:R`Ban đầu là “giờ 0”, nên sau 6 giờ ứng với \(2^6\) chứ không phải \(2^5\) (\(=16000\)).`},
+{q:R`Một bể chứa \(1000\) lít nước tinh khiết. Người ta bơm vào bể dung dịch muối nồng độ \(30\) gam/lít với tốc độ \(5\) lít/phút (nước trong bể được khuấy đều và không chảy ra ngoài). Nồng độ muối trong bể (đơn vị: gam/lít) sau \(t\) phút bơm được cho bởi \(C(t)=\dfrac{150t}{1000+5t}\). Khi \(t\) rất lớn (\(t\to+\infty\)), nồng độ muối trong bể tiến tới giá trị bao nhiêu gam/lít?`,a:30,
+s:[R`Chia tử và mẫu cho \(t\): \(C(t)=\dfrac{150}{\frac{1000}{t}+5}\).`,R`Khi \(t\to+\infty\): \(\dfrac{1000}{t}\to0\), nên \(C(t)\to\dfrac{150}{5}=\mathbf{30}\).`],t:R`Ý nghĩa thực tế: bơm mãi thì nồng độ trong bể tiến gần đúng bằng nồng độ dung dịch đổ vào (30 g/l).`},
+{q:R`<span class="tag">Chuyển từ tự luận</span> Tính giới hạn \(\lim\dfrac{3n^2-2n+1}{2n^2+5}\) (ghi kết quả dưới dạng số thập phân).`,a:1.5,
+s:[R`Chia cả tử và mẫu cho \(n^2\): \(\lim\dfrac{3-\frac2n+\frac1{n^2}}{2+\frac5{n^2}}\).`,R`Các số hạng \(\tfrac2n,\tfrac1{n^2},\tfrac5{n^2}\to0\).`,R`Giới hạn bằng \(\dfrac32=\mathbf{1{,}5}\).`],t:R`Tử và mẫu cùng bậc → giới hạn bằng tỉ số hai hệ số của lũy thừa cao nhất: \(\tfrac32\).`},
+{q:R`<span class="tag">Chuyển từ tự luận</span> Cho cấp số nhân \((u_n)\) có số hạng đầu \(u_1=5\) và công bội \(q=-3\). Tìm \(u_4\).`,a:-135,
+s:[R`\(u_4=u_1\cdot q^3\).`,R`\(u_4=5\cdot(-3)^3=5\cdot(-27)=\mathbf{-135}\).`],t:R`Lũy thừa bậc lẻ của số âm vẫn là số âm — đừng quên dấu trừ.`}
+];
+const LUCK=["Bùa may mắn: đọc kỹ đề hai lần!","Hộp này mang điểm 10 tới đó!","Bình tĩnh – tự tin – chiến thắng!","Quà tặng: một tràng pháo tay cho sự chăm chỉ!","Bí kíp: gạch chân từ khóa trong đề.","Lộc học hành đang tới!","Đừng quên kiểm tra dấu trừ nhé.","Một bước nhỏ, một điểm lớn!","Tinh thần thép, điểm cao ngất!","Thần may mắn đứng sau lưng em!"];
+const BOXC=["#e83b47","#0f8a63","#2a6fdb","#e88a1a","#8e44ad","#d63384"];
+
+/* ===== STATE ===== */
+const ALL=[...P1.map((x,i)=>({p:1,i})),...P2.map((x,i)=>({p:2,i})),...P3.map((x,i)=>({p:3,i}))];
+let S={started:false,endAt:0,ans:{},submitted:false,score:null};
+const key=(p,i)=>p+'-'+i;
+const $=id=>document.getElementById(id);
+const save=()=>{try{localStorage.setItem('hopqua11',JSON.stringify(S))}catch(e){}};
+const done=(p,i)=>{const v=S.ans[key(p,i)];if(p===1)return v!=null;if(p===2)return Array.isArray(v)&&v.every(x=>x===0||x===1);return v!=null&&String(v).trim()!==''&&!isNaN(num(v))};
+const num=v=>parseFloat(String(v).replace(/\s/g,'').replace(',','.'));
+const math=el=>{if(window.renderMathInElement)renderMathInElement(el,{delimiters:[{left:"\\(",right:"\\)",display:false},{left:"\\[",right:"\\]",display:true}],throwOnError:false})};
+const fmt=x=>(Math.round(x*100)/100).toString().replace('.',',');
+
+function giftSVG(c,n,isDone){return `<svg viewBox="0 0 160 150" aria-hidden="true"><rect x="22" y="58" width="116" height="86" rx="8" fill="${c}"/><rect x="22" y="58" width="116" height="86" rx="8" fill="#000" opacity=".1" style="clip-path:inset(0 0 0 50%)"/><rect x="72" y="58" width="16" height="86" fill="#f5c542"/><g class="lidg"><rect x="14" y="38" width="132" height="26" rx="7" fill="${c}"/><rect x="14" y="38" width="132" height="26" rx="7" fill="#fff" opacity=".15"/><rect x="72" y="38" width="16" height="26" fill="#ffd55e"/><path d="M80 38c-14-26-44-28-42-11 2 13 28 13 42 11z" fill="#f5c542"/><path d="M80 38c14-26 44-28 42-11-2 13-28 13-42 11z" fill="#f5c542"/><circle cx="80" cy="37" r="7" fill="#e0a920"/></g><g class="tick"><circle cx="134" cy="128" r="18" fill="#18794e" stroke="#fff" stroke-width="3"/><path d="M125 128l6 6 12-13" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/></g></svg><span class="num">${n}</span>`}
+
+function renderBoard(){
+  const sec=(p,title,sub,arr)=>`<h2>${title}</h2><p class="sub">${sub}</p><div class="grid">${arr.map((x,i)=>`<button class="box${done(p,i)?' done':''}" data-p="${p}" data-i="${i}" aria-label="${title} câu ${i+1}">${giftSVG(BOXC[(i+p*2)%6],i+1)}</button>`).join('')}</div>`;
+  $('boardIn').innerHTML=sec(1,'Phần I · Nhiều phương án lựa chọn','12 hộp · mỗi câu 0,25 điểm',P1)+sec(2,'Phần II · Đúng / Sai','4 hộp · mỗi hộp 4 ý, tối đa 1 điểm',P2)+sec(3,'Phần III · Trả lời ngắn','6 hộp · mỗi câu 0,5 điểm · nhập số (dùng dấu phẩy hoặc chấm cho số thập phân)',P3)+`<div class="legend"><span>Hộp mở nắp có dấu tích = đã trả lời</span><span>Có thể mở lại bất kỳ hộp nào để sửa đáp án trước khi nộp</span></div>`;
+  const n=ALL.filter(x=>done(x.p,x.i)).length;
+  $('prog').textContent=`${n}/22 hộp`;
+  $('submitBtn').disabled=n<22;
+  $('submitBtn').title=n<22?'Hãy trả lời hết 22 câu để nộp bài':'';
+}
+
+let cur=null;
+function openBox(p,i){
+  cur={p,i};const Q=[P1,P2,P3][p-1][i];const k=key(p,i);
+  let body='';
+  if(p===1){const v=S.ans[k];body=`<div class="opts">${Q.o.map((o,j)=>`<button class="opt${v===j?' sel':''}" data-j="${j}"><span class="L">${'ABCD'[j]}</span><span>${o}</span></button>`).join('')}</div>`}
+  if(p===2){const v=S.ans[k]||[null,null,null,null];body=`<div class="tf">${Q.it.map((t,j)=>`<div class="row"><div><b>${'abcd'[j]})</b> ${t}</div><div class="tg"><button class="t${v[j]===1?' on':''}" data-j="${j}" data-v="1">Đúng</button><button class="f${v[j]===0?' on':''}" data-j="${j}" data-v="0">Sai</button></div></div>`).join('')}</div>`}
+  if(p===3){const v=S.ans[k]??'';body=`<div class="short"><label for="sa"><b>Đáp số:</b></label><input id="sa" inputmode="decimal" autocomplete="off" value="${String(v).replace(/"/g,'')}" placeholder="Nhập số"><span style="font-size:14px;color:var(--mute)">Ví dụ: 12 hoặc -3,5 hoặc 0,75</span></div>`}
+  const pn=['I','II','III'][p-1];
+  $('sheet').innerHTML=`<div class="top"><b>Hộp quà · Phần ${pn} · Câu ${i+1}</b><button class="btn ghost" id="xBtn" style="color:var(--ink)" aria-label="Đóng">Đóng</button></div><div class="luck">★ ${LUCK[Math.floor(Math.random()*LUCK.length)]}</div><div class="qbody">${Q.q}${Q.img?img(Q.img):''}</div>${body}<div class="foot"><button class="btn ghost" id="prevBtn" style="color:var(--ink)">← Hộp trước</button><button class="btn green" id="nextBtn">Lưu & mở hộp tiếp →</button></div>`;
+  $('modal').classList.remove('hide');math($('sheet'));$('sheet').scrollTop=0;
+  const inp=$('sa');if(inp){inp.focus();inp.addEventListener('input',()=>{S.ans[k]=inp.value;save();renderBoard()})}
+}
+function closeBox(){$('modal').classList.add('hide');cur=null;renderBoard()}
+function step(d){const idx=ALL.findIndex(x=>x.p===cur.p&&x.i===cur.i)+d;if(idx<0||idx>=ALL.length){closeBox();return}openBox(ALL[idx].p,ALL[idx].i)}
+
+$('sheet').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b||!cur)return;const k=key(cur.p,cur.i);
+  if(b.id==='xBtn')return closeBox();
+  if(b.id==='nextBtn')return step(1);
+  if(b.id==='prevBtn')return step(-1);
+  if(b.classList.contains('opt')){S.ans[k]=+b.dataset.j;document.querySelectorAll('.opt').forEach(o=>o.classList.toggle('sel',o===b));save();renderBoard()}
+  if(b.dataset.v!=null){const a=S.ans[k]||[null,null,null,null];a[+b.dataset.j]=+b.dataset.v;S.ans[k]=a;b.parentNode.querySelectorAll('button').forEach(o=>o.classList.toggle('on',o===b));save();renderBoard()}
+});
+$('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeBox()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&cur)closeBox()});
+$('boardIn').addEventListener('click',e=>{const b=e.target.closest('.box');if(b)openBox(+b.dataset.p,+b.dataset.i)});
+
+/* ===== TIMER ===== */
+let tick=null;
+function runTimer(){clearInterval(tick);const f=()=>{const left=Math.max(0,S.endAt-Date.now());const m=Math.floor(left/60000),s=Math.floor(left%60000/1000);$('timer').textContent=`${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;$('timer').classList.toggle('warn',left<5*60000);if(left<=0){clearInterval(tick);submit(true)}};f();tick=setInterval(f,1000)}
+
+function start(){if(!S.started){S.started=true;S.endAt=Date.now()+90*60000;save()}
+  $('intro').classList.add('hide');$('hdr').classList.remove('hide');
+  if(S.submitted){showResult();return}
+  $('board').classList.remove('hide');renderBoard();runTimer()}
+$('startBtn').addEventListener('click',start);
+
+/* ===== CHẤM ĐIỂM ===== */
+const TF=[0,0.1,0.25,0.5,1];
+function grade(){
+  let s1=0,s2=0,s3=0;const det={};
+  P1.forEach((Q,i)=>{const ok=S.ans[key(1,i)]===Q.a;det[key(1,i)]=ok?0.25:0;s1+=ok?0.25:0});
+  P2.forEach((Q,i)=>{const v=S.ans[key(2,i)]||[];const c=Q.a.filter((x,j)=>v[j]===x).length;det[key(2,i)]=TF[c];det[key(2,i)+'c']=c;s2+=TF[c]});
+  P3.forEach((Q,i)=>{const r=String(S.ans[key(3,i)]??'').replace(/\s/g,'');const ok=[r.replace(',','.'),r.replace(/\./g,'').replace(',','.')].some(t=>t!==''&&Math.abs(parseFloat(t)-Q.a)<1e-9&&/^-?\d*\.?\d+$/.test(t));det[key(3,i)]=ok?0.5:0;s3+=ok?0.5:0});
+  return {s1,s2,s3,tot:Math.round((s1+s2+s3)*100)/100,det};
+}
+function submit(auto){
+  if(S.submitted)return;
+  if(!auto){const n=ALL.filter(x=>done(x.p,x.i)).length;if(n<22)return;
+    $('sheet').innerHTML=`<div class="top"><b>Nộp bài?</b></div><div class="qbody">Em đã trả lời đủ 22 câu. Sau khi nộp sẽ không sửa được nữa và đáp án chi tiết sẽ hiện ra.</div><div class="foot"><button class="btn ghost" id="noB" style="color:var(--ink)">Kiểm tra lại</button><button class="btn green" id="yesB">Nộp bài</button></div>`;
+    $('modal').classList.remove('hide');cur=null;
+    $('noB').onclick=()=>$('modal').classList.add('hide');
+    $('yesB').onclick=()=>{$('modal').classList.add('hide');finish()};return}
+  finish(true);
+}
+function finish(auto){clearInterval(tick);S.submitted=true;S.auto=!!auto;S.score=grade();S.usedMs=Math.min(90*60000,90*60000-(S.endAt-Date.now()));save();showResult();confetti()}
+$('submitBtn').addEventListener('click',()=>submit(false));
+
+function showResult(){
+  $('board').classList.add('hide');$('modal').classList.add('hide');$('submitBtn').classList.add('hide');
+  const G=S.score||grade();const used=Math.round((S.usedMs||0)/60000);
+  $('timer').textContent='Đã nộp';$('timer').classList.remove('warn');$('prog').textContent=`${fmt(G.tot)} điểm`;
+  const msg=G.tot>=9?'Xuất sắc! Em đã mở trúng kho báu.':G.tot>=7?'Rất tốt! Xem lại vài câu sai là hoàn hảo.':G.tot>=5?'Đạt yêu cầu. Đọc kỹ lời giải để tăng điểm nhé.':'Đừng nản! Mỗi lời giải dưới đây là một món quà kiến thức.';
+  const bar=(t,v,m)=>`<div class="r"><div class="t"><span>${t}</span><span>${fmt(v)} / ${m}</span></div><div class="b"><i style="width:${v/m*100}%"></i></div></div>`;
+  let h=`<div class="scorecard"><div><div style="opacity:.85">Tổng điểm (thang 10)</div><div class="big">${fmt(G.tot)}</div><div style="font-size:18px;font-weight:700;color:var(--gold2)">${msg}</div><div style="opacity:.8;font-size:14px;margin-top:6px">${S.auto?'Bài được tự nộp khi hết giờ.':`Thời gian làm bài: khoảng ${used} phút.`}</div></div><div class="bars">${bar('Phần I · 12 câu nhiều lựa chọn',G.s1,3)}${bar('Phần II · 4 câu Đúng/Sai',G.s2,4)}${bar('Phần III · 6 câu trả lời ngắn',G.s3,3)}<button class="btn" id="againBtn" style="margin-top:10px">Làm lại từ đầu</button></div></div>`;
+  h+=`<h2 style="color:var(--gold2);font-size:26px;margin:28px 0 4px">Đáp án và lời giải chi tiết</h2>`;
+  const sol=(steps,tip)=>`<ol class="steps">${steps.map(s=>`<li>${s}</li>`).join('')}</ol>${tip?`<div class="tip"><b>Ghi nhớ:</b> ${tip}</div>`:''}`;
+  h+=`<h3 style="margin:18px 0 0;font-size:21px">Phần I</h3>`;
+  P1.forEach((Q,i)=>{const v=S.ans[key(1,i)];const ok=v===Q.a;
+    h+=`<div class="sol${ok?'':' wrong'}"><div class="hd"><b>Câu ${i+1}</b><span class="pill${ok?'':' no'}">${ok?'+0,25 điểm':'0 điểm'}</span></div><div class="in">${Q.q}${Q.img?img(Q.img):''}<div class="ans">Em chọn: <span class="${ok?'k':'x'}">${v!=null?'ABCD'[v]+'. '+Q.o[v]:'(chưa chọn)'}</span><br>Đáp án đúng: <span class="k">${'ABCD'[Q.a]}. ${Q.o[Q.a]}</span></div><b>Lời giải</b>${sol(Q.s,Q.t)}</div></div>`});
+  h+=`<h3 style="margin:24px 0 0;font-size:21px">Phần II</h3>`;
+  P2.forEach((Q,i)=>{const v=S.ans[key(2,i)]||[];const c=G.det[key(2,i)+'c'];const pt=G.det[key(2,i)];
+    h+=`<div class="sol${c===4?'':c>=2?' part':' wrong'}"><div class="hd"><b>Câu ${i+1}</b><span class="pill${c===4?'':c>=2?' mid':' no'}">Đúng ${c}/4 ý · +${fmt(pt)} điểm</span></div><div class="in">${Q.q}${Q.img?img(Q.img):''}<table class="tfres"><tr><th>Ý</th><th>Mệnh đề</th><th>Em chọn</th><th>Đáp án</th></tr>${Q.it.map((t,j)=>`<tr><td>${'abcd'[j]})</td><td>${t}</td><td class="${v[j]===Q.a[j]?'':'x'}" style="color:${v[j]===Q.a[j]?'var(--ok)':'var(--bad)'};font-weight:700">${v[j]===1?'Đúng':v[j]===0?'Sai':'–'}</td><td style="font-weight:700">${Q.a[j]?'Đúng':'Sai'}</td></tr>`).join('')}</table><b>Lời giải</b>${sol(Q.s,Q.t)}</div></div>`});
+  h+=`<h3 style="margin:24px 0 0;font-size:21px">Phần III</h3>`;
+  P3.forEach((Q,i)=>{const v=S.ans[key(3,i)];const ok=G.det[key(3,i)]>0;
+    h+=`<div class="sol${ok?'':' wrong'}"><div class="hd"><b>Câu ${i+1}</b><span class="pill${ok?'':' no'}">${ok?'+0,5 điểm':'0 điểm'}</span></div><div class="in">${Q.q}${Q.img?img(Q.img):''}<div class="ans">Em trả lời: <span class="${ok?'k':'x'}">${v!=null&&v!==''?String(v).replace(/[<>&"]/g,''):'(bỏ trống)'}</span><br>Đáp số đúng: <span class="k">${String(Q.a).replace('.',',')}</span></div><b>Lời giải</b>${sol(Q.s,Q.t)}</div></div>`});
+  $('resIn').innerHTML=h;$('result').classList.remove('hide');math($('resIn'));scrollTo(0,0);
+  $('againBtn').onclick=()=>{S={started:false,endAt:0,ans:{},submitted:false,score:null};save();$('result').classList.add('hide');$('submitBtn').classList.remove('hide');$('hdr').classList.add('hide');$('intro').classList.remove('hide');scrollTo(0,0)};
+}
+
+function confetti(){const c=$('confetti');if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;
+  const P=Array.from({length:160},()=>({x:Math.random()*c.width,y:-20-Math.random()*c.height*.5,v:2+Math.random()*4,r:Math.random()*6.28,s:5+Math.random()*7,c:['#f5c542','#ff5260','#ffffff','#4cc38a','#2a6fdb'][Math.floor(Math.random()*5)]}));
+  let f=0;const go=()=>{x.clearRect(0,0,c.width,c.height);P.forEach(p=>{p.y+=p.v;p.x+=Math.sin(p.y/30);p.r+=.1;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);x.restore()});if(++f<220)requestAnimationFrame(go);else x.clearRect(0,0,c.width,c.height)};go()}
+
+/* ===== KHÔI PHỤC ===== */
+const boot=d=>{let saved=d&&d.S;if(!saved){try{saved=JSON.parse(localStorage.getItem('hopqua11')||'null')}catch(e){}}
+  if(saved&&saved.started){S=saved;start()}};
+window.claude?.hot?.snapshot?.(()=>({S}));
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
